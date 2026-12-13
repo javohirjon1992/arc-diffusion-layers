@@ -20,7 +20,7 @@ def lib():
     os.makedirs("_build",exist_ok=True)
     src = os.path.join(_HERE, "fastbn.c")
     ext = ".dll" if os.name == "nt" else ".so"
-    out = os.path.join(os.path.abspath("_build"), "mrk_fastbn" + ext)
+    out = os.path.join(os.path.abspath("_build"), "arc_fastbn" + ext)
     try:
         if not os.path.exists(out) or os.path.getmtime(out) < os.path.getmtime(src):
             cc = shutil.which("gcc") or shutil.which("cc") or shutil.which("clang")

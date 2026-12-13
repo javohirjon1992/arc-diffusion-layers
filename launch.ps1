@@ -9,14 +9,14 @@ function Note([string]$line) {
   Add-Content -LiteralPath $log -Value $line -Encoding UTF8
 }
 function Asset([string]$repo,[string]$pattern,[string]$file) {
-  $meta=Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases/latest" -Headers @{'User-Agent'='ARK-Local-Lab'}
+  $meta=Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases/latest" -Headers @{'User-Agent'='ARC-Local-Lab'}
   $a=$meta.assets | Where-Object { $_.name -match $pattern } | Sort-Object size | Select-Object -First 1
   if (!$a -or $a.digest -notmatch '^sha256:[0-9a-f]{64}$') {throw "No verified matching release for $repo. Check setup.log."}
   Note ("Downloading " + $a.name + " (" + [math]::Ceiling($a.size/1MB) + " MB)")
   $expected=$a.digest.Substring(7)
   if (!(Test-Path -LiteralPath $file) -or (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne $expected) {
     $client=New-Object System.Net.WebClient
-    $client.Headers['User-Agent']='ARK-Local-Lab'
+    $client.Headers['User-Agent']='ARC-Local-Lab'
     try { $client.DownloadFile($a.browser_download_url,$file) } finally { $client.Dispose() }
   }
   if ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne $expected) { throw 'Archive SHA256 mismatch. Retry START.cmd.' }
@@ -26,10 +26,10 @@ function Unpack([string]$file,[string]$dir) {
   if (Test-Path -LiteralPath $dir) { Remove-Item -LiteralPath $dir -Recurse -Force }
   New-Item -ItemType Directory -Path $dir -Force | Out-Null
   & "$env:SystemRoot\System32\tar.exe" -xf $file -C $dir
-  if ($LASTEXITCODE -ne 0) { throw "Extraction failed. Use a short writable path like C:\ARK_Full." }
+  if ($LASTEXITCODE -ne 0) { throw "Extraction failed. Use a short writable path like C:\ARC_Full." }
 }
 try {
-  Note ("ARK local setup " + (Get-Date -Format s))
+  Note ("ARC local setup " + (Get-Date -Format s))
   if (![Environment]::Is64BitOperatingSystem) { throw 'Windows x64 required' }
   [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12
   New-Item -ItemType Directory -Force -Path $root | Out-Null
@@ -38,7 +38,7 @@ try {
   }
   $env:PYTHONNOUSERSITE='1'
   $env:PYTHONUTF8='1'
-  $env:ARK_LOCAL='1'
+  $env:ARC_LOCAL='1'
   $env:PIP_CACHE_DIR="$root\pip-cache"
   $env:PIP_CONFIG_FILE='NUL'
   $env:PATH="$env:SystemRoot\System32;$env:SystemRoot;$env:SystemRoot\System32\WindowsPowerShell\v1.0"

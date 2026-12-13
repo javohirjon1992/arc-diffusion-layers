@@ -1,12 +1,12 @@
-# ARK diffusion layer tests
+# ARC diffusion layer tests
 
-Run the mathematical checks and CPU benchmarks for *ARK: A Parameterized Family of Rotation–XOR Diffusion Layers With Provable Branch Number Bounds and Performance Evaluation*.
+Run the mathematical checks and CPU benchmarks for *ARC: A Parameterized Family of Rotation–XOR Diffusion Layers With Provable Branch Number Bounds and Performance Evaluation*.
 
-This repository contains the test software and input parameters for 21 ARK configurations. It produces numerical results on your computer. It includes no manuscript, plots or previous measurements.
+This repository contains the test software and input parameters for 21 ARC configurations. It produces numerical results on your computer. It includes no manuscript, plots or previous measurements.
 
 ## Quick start on Windows x64
 
-1. Extract the entire project to a short, writable folder such as `C:\ARK`. Keep the folder structure intact.
+1. Extract the entire project to a short, writable folder such as `C:\ARC`. Keep the folder structure intact.
 2. Open `TEST.cmd` to install the local tools and run a four-stage smoke test. The first launch needs internet access to GitHub and PyPI.
 3. Once the quick test finishes, close other CPU-intensive applications and open `RUN_ALL.cmd` for the complete experiment.
 4. Open `runs` to find the timestamped output directory and ZIP archive.
@@ -37,7 +37,7 @@ Each run creates a separate directory under `runs/`. File availability depends o
 | `data/` | Input parameters and generated results in JSON, NumPy or TSV format |
 | `log.txt` | Stage output and diagnostics |
 
-Results stay on your computer. Review logs and machine details before sharing an archive. The historical MRK identifiers in source files and data keys are retained for compatibility.
+Results stay on your computer. Review logs and machine details before sharing an archive.
 
 ## Troubleshooting
 

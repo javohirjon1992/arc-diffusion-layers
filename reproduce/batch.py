@@ -5,7 +5,7 @@ import subprocess
 from pathlib import Path
 from verify import pin_cpu
 
-from mrkcompiler import compiler
+from arccompiler import compiler
 build = Path('_build')
 build.mkdir(exist_ok=True)
 data = Path('data')
@@ -14,7 +14,7 @@ results = {}
 core = pin_cpu()
 with compiler() as (gcc, env):
     for mode, options in flags.items():
-        subprocess.run([gcc,*options,'inputs/MRK_dastur.c','-o',str(build/(mode+'.exe'))],env=env,check=True)
+        subprocess.run([gcc,*options,'inputs/ARC_dastur.c','-o',str(build/(mode+'.exe'))],env=env,check=True)
 for mode, options in flags.items():
     executable = (build / (mode + '.exe')).resolve()
     print('Batch benchmark', mode, flush=True)

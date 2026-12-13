@@ -1,4 +1,4 @@
-"""ARK laboratory. No network access is needed after setup."""
+"""ARC laboratory. No network access is needed after setup."""
 import csv,datetime,hashlib,html,json,os,platform,shutil,statistics,subprocess,sys,time,zipfile
 from pathlib import Path
 import psutil,numpy as np
@@ -14,7 +14,7 @@ def configure():
     os.environ.update(PYTHONUTF8='1',PYTHONUNBUFFERED='1',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1')
     os.environ.pop('PYTHONOPTIMIZE',None)
     os.environ['PYTHONIOENCODING']='utf-8'
-    if os.name=='nt' and not os.environ.get('ARK_LOCAL'):
+    if os.name=='nt' and not os.environ.get('ARC_LOCAL'):
         for folder in [ROOT/'tools/ucrt64/bin',Path('C:/msys64/ucrt64/bin'),Path('C:/msys64/mingw64/bin')]:
             if (folder/'gcc.exe').exists():
                 os.environ['PATH']=str(folder)+os.pathsep+os.environ['PATH']
@@ -46,7 +46,7 @@ def pack(d,status):
     print('ZIP:',out,flush=True)
 def run(quick=False):
     configure()
-    d=RUNS/datetime.datetime.now(datetime.timezone.utc).strftime('ARK_%Y%m%d_%H%M%S_%fZ')
+    d=RUNS/datetime.datetime.now(datetime.timezone.utc).strftime('ARC_%Y%m%d_%H%M%S_%fZ')
     (d/'data').mkdir(parents=True)
     for name in ['inputs','reproduce']:shutil.copytree(ROOT/name,d/name,ignore=shutil.ignore_patterns('__pycache__'))
     for name in ['lab.py','requirements.txt']:shutil.copy(ROOT/name,d/name)
@@ -56,7 +56,7 @@ def run(quick=False):
     try:
         print('RUN:',d,flush=True)
         print('Checking batch compilation before experiments...',flush=True)
-        subprocess.run([sys.executable,'-B','-c',"import sys;sys.path.insert(0,'reproduce');from mrkcompiler import preflight;preflight()"],cwd=d,check=True)
+        subprocess.run([sys.executable,'-B','-c',"import sys;sys.path.insert(0,'reproduce');from arccompiler import preflight;preflight()"],cwd=d,check=True)
         info=machine();save(d/'machine.json',info)
         print(info['cpu'],info['gcc'],flush=True)
         for i,stage in enumerate(stages,1):

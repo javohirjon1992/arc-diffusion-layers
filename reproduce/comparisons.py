@@ -10,8 +10,8 @@ import numpy as np
 
 from core.gf2 import _rank
 from core import metrics as MT
-from core.transforms import existing_transforms, MRKParams, mrk_forward, Transform
-from core.catalog import load_recommended, mrk_transform
+from core.transforms import existing_transforms, ARCParams, arc_forward, Transform
+from core.catalog import load_recommended, arc_transform
 from core.spn import avalanche_profile, avalanche_distribution
 
 
@@ -49,8 +49,8 @@ def rec(profile, N, n):
 
 
 def mt(p):
-    t = mrk_transform(p)
-    t.name = f"MRK-{p.profile}-{p.N}"
+    t = arc_transform(p)
+    t.name = f"ARC-{p.profile}-{p.N}"
     return t
 
 
@@ -104,7 +104,7 @@ if "aval" in steps:
         dist = avalanche_distribution(t.linmap(), 2, 5000)
         np.save(os.path.join(OUT,t.key+"_paired1000.npy"),np.rint(P*1000).astype(np.uint16))
         res[t.name] = dict(profile=prof, dist_mean=float(dist.mean()), dist_std=float(dist.std()), kind=t.kind,
-                           P1=P[0].tolist() if t.name in ("Streebog L", "MRK-S-64", "Ascon Σ0", "MRK-F-64") else None)
+                           P1=P[0].tolist() if t.name in ("Streebog L", "ARC-S-64", "Ascon Σ0", "ARC-F-64") else None)
         print(t.name, [round(p["avalanche"], 3) for p in prof], flush=True)
     save("avalanche.json", {k: {kk: vv for kk, vv in v.items() if kk != "P1"} for k, v in res.items()})
 

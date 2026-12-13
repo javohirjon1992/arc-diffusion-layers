@@ -67,13 +67,13 @@ static inline void keccak_theta(uint64_t *a){
   for(int x=0;x<5;x++) D[x]=C[(x+4)%5]^ROTL64(C[(x+1)%5],1);
   for(int i=0;i<25;i++) a[i]^=D[i%5];}
 
-static inline void mrk_0(uint16_t *x){
+static inline void arc_0(uint16_t *x){
   x[0] ^= ROTL16(x[1],10);
   x[1] ^= ROTL16(x[0],11);
   x[0] ^= ROTL16(x[1],11);
   x[1] ^= x[0];
 }
-static inline void mrk_1(uint16_t *x){
+static inline void arc_1(uint16_t *x){
   x[0] ^= ROTL16(x[1],13);
   x[1] ^= x[0];
   x[0] ^= ROTL16(x[1],7);
@@ -81,7 +81,7 @@ static inline void mrk_1(uint16_t *x){
   x[0] ^= ROTL16(x[1],15);
   x[1] ^= ROTL16(x[0],10);
 }
-static inline void mrk_2(uint16_t *x){
+static inline void arc_2(uint16_t *x){
   x[0] ^= ROTL16(x[1],4);
   x[1] ^= ROTL16(x[0],4);
   x[0] ^= ROTL16(x[1],15);
@@ -91,13 +91,13 @@ static inline void mrk_2(uint16_t *x){
   x[0] ^= ROTL16(x[1],4);
   x[1] ^= ROTL16(x[0],13);
 }
-static inline void mrk_3(uint32_t *x){
-  x[0] ^= ROTL32(x[1],23);
-  x[1] ^= ROTL32(x[0],31);
-  x[0] ^= ROTL32(x[1],27);
-  x[1] ^= ROTL32(x[0],23);
+static inline void arc_3(uint32_t *x){
+  x[0] ^= ROTL32(x[1],17);
+  x[1] ^= ROTL32(x[0],7);
+  x[0] ^= ROTL32(x[1],18);
+  x[1] ^= ROTL32(x[0],19);
 }
-static inline void mrk_4(uint32_t *x){
+static inline void arc_4(uint32_t *x){
   x[0] ^= ROTL32(x[1],5);
   x[1] ^= ROTL32(x[0],23);
   x[0] ^= ROTL32(x[1],31);
@@ -105,7 +105,7 @@ static inline void mrk_4(uint32_t *x){
   x[0] ^= ROTL32(x[1],28);
   x[1] ^= ROTL32(x[0],31);
 }
-static inline void mrk_5(uint32_t *x){
+static inline void arc_5(uint32_t *x){
   x[0] ^= ROTL32(x[1],11);
   x[1] ^= ROTL32(x[0],20);
   x[0] ^= ROTL32(x[1],14);
@@ -115,13 +115,13 @@ static inline void mrk_5(uint32_t *x){
   x[0] ^= ROTL32(x[1],31);
   x[1] ^= ROTL32(x[0],31);
 }
-static inline void mrk_6(uint64_t *x){
+static inline void arc_6(uint64_t *x){
   x[0] ^= ROTL64(x[1],63);
   x[1] ^= ROTL64(x[0],61);
   x[0] ^= ROTL64(x[1],19);
   x[1] ^= ROTL64(x[0],22);
 }
-static inline void mrk_7(uint64_t *x){
+static inline void arc_7(uint64_t *x){
   x[0] ^= ROTL64(x[1],42);
   x[1] ^= ROTL64(x[0],1);
   x[0] ^= x[1];
@@ -129,7 +129,7 @@ static inline void mrk_7(uint64_t *x){
   x[0] ^= ROTL64(x[1],41);
   x[1] ^= ROTL64(x[0],34);
 }
-static inline void mrk_8(uint64_t *x){
+static inline void arc_8(uint64_t *x){
   x[0] ^= ROTL64(x[1],5);
   x[1] ^= ROTL64(x[0],61);
   x[0] ^= ROTL64(x[1],47);
@@ -139,7 +139,7 @@ static inline void mrk_8(uint64_t *x){
   x[0] ^= ROTL64(x[1],41);
   x[1] ^= ROTL64(x[0],44);
 }
-static inline void mrk_9(uint64_t *x){
+static inline void arc_9(uint64_t *x){
   x[0] ^= ROTL64(x[3],12);
   x[2] ^= ROTL64(x[1],12);
   x[1] ^= ROTL64(x[0],26);
@@ -149,7 +149,7 @@ static inline void mrk_9(uint64_t *x){
   x[1] ^= ROTL64(x[0],47);
   x[3] ^= ROTL64(x[2],47);
 }
-static inline void mrk_10(uint64_t *x){
+static inline void arc_10(uint64_t *x){
   x[0] ^= ROTL64(x[3],13);
   x[2] ^= ROTL64(x[1],13);
   x[1] ^= ROTL64(x[2],60);
@@ -163,7 +163,7 @@ static inline void mrk_10(uint64_t *x){
   x[1] ^= ROTL64(x[2],34);
   x[3] ^= ROTL64(x[0],34);
 }
-static inline void mrk_11(uint64_t *x){
+static inline void arc_11(uint64_t *x){
   x[0] ^= ROTL64(x[3],62);
   x[2] ^= ROTL64(x[1],62);
   x[1] ^= ROTL64(x[0],13);
@@ -181,7 +181,7 @@ static inline void mrk_11(uint64_t *x){
   x[1] ^= ROTL64(x[2],15);
   x[3] ^= ROTL64(x[0],15);
 }
-static inline void mrk_12(uint32_t *x){
+static inline void arc_12(uint32_t *x){
   x[0] ^= ROTL32(x[9],7);
   x[2] ^= ROTL32(x[1],7);
   x[4] ^= ROTL32(x[3],7);
@@ -203,7 +203,7 @@ static inline void mrk_12(uint32_t *x){
   x[7] ^= ROTL32(x[6],16);
   x[9] ^= ROTL32(x[8],16);
 }
-static inline void mrk_13(uint32_t *x){
+static inline void arc_13(uint32_t *x){
   x[0] ^= ROTL32(x[3],10);
   x[2] ^= ROTL32(x[5],10);
   x[4] ^= ROTL32(x[7],10);
@@ -235,7 +235,7 @@ static inline void mrk_13(uint32_t *x){
   x[7] ^= ROTL32(x[6],24);
   x[9] ^= ROTL32(x[8],24);
 }
-static inline void mrk_14(uint32_t *x){
+static inline void arc_14(uint32_t *x){
   x[0] ^= x[7];
   x[2] ^= x[9];
   x[4] ^= x[1];
@@ -277,31 +277,197 @@ static inline void mrk_14(uint32_t *x){
   x[7] ^= ROTL32(x[8],26);
   x[9] ^= ROTL32(x[0],26);
 }
-static inline void mrk_15(uint32_t *x){
-  x[0] ^= ROTL32(x[3],28);
-  x[2] ^= ROTL32(x[5],28);
-  x[4] ^= ROTL32(x[7],28);
-  x[6] ^= ROTL32(x[9],28);
-  x[8] ^= ROTL32(x[11],28);
-  x[10] ^= ROTL32(x[1],28);
-  x[1] ^= ROTL32(x[2],10);
-  x[3] ^= ROTL32(x[4],10);
-  x[5] ^= ROTL32(x[6],10);
-  x[7] ^= ROTL32(x[8],10);
-  x[9] ^= ROTL32(x[10],10);
-  x[11] ^= ROTL32(x[0],10);
-  x[0] ^= ROTL32(x[7],3);
-  x[2] ^= ROTL32(x[9],3);
-  x[4] ^= ROTL32(x[11],3);
-  x[6] ^= ROTL32(x[1],3);
-  x[8] ^= ROTL32(x[3],3);
-  x[10] ^= ROTL32(x[5],3);
-  x[1] ^= ROTL32(x[10],9);
-  x[3] ^= ROTL32(x[0],9);
-  x[5] ^= ROTL32(x[2],9);
-  x[7] ^= ROTL32(x[4],9);
-  x[9] ^= ROTL32(x[6],9);
-  x[11] ^= ROTL32(x[8],9);
+static inline void arc_15(uint32_t *x){
+  x[0] ^= ROTL32(x[3],15);
+  x[2] ^= ROTL32(x[5],15);
+  x[4] ^= ROTL32(x[7],15);
+  x[6] ^= ROTL32(x[9],15);
+  x[8] ^= ROTL32(x[11],15);
+  x[10] ^= ROTL32(x[1],15);
+  x[1] ^= ROTL32(x[8],3);
+  x[3] ^= ROTL32(x[10],3);
+  x[5] ^= ROTL32(x[0],3);
+  x[7] ^= ROTL32(x[2],3);
+  x[9] ^= ROTL32(x[4],3);
+  x[11] ^= ROTL32(x[6],3);
+  x[0] ^= ROTL32(x[11],8);
+  x[2] ^= ROTL32(x[1],8);
+  x[4] ^= ROTL32(x[3],8);
+  x[6] ^= ROTL32(x[5],8);
+  x[8] ^= ROTL32(x[7],8);
+  x[10] ^= ROTL32(x[9],8);
+  x[1] ^= ROTL32(x[2],1);
+  x[3] ^= ROTL32(x[4],1);
+  x[5] ^= ROTL32(x[6],1);
+  x[7] ^= ROTL32(x[8],1);
+  x[9] ^= ROTL32(x[10],1);
+  x[11] ^= ROTL32(x[0],1);
+}
+static inline void arc_16(uint32_t *x){
+  x[0] ^= ROTL32(x[9],17);
+  x[2] ^= ROTL32(x[11],17);
+  x[4] ^= ROTL32(x[1],17);
+  x[6] ^= ROTL32(x[3],17);
+  x[8] ^= ROTL32(x[5],17);
+  x[10] ^= ROTL32(x[7],17);
+  x[1] ^= ROTL32(x[8],19);
+  x[3] ^= ROTL32(x[10],19);
+  x[5] ^= ROTL32(x[0],19);
+  x[7] ^= ROTL32(x[2],19);
+  x[9] ^= ROTL32(x[4],19);
+  x[11] ^= ROTL32(x[6],19);
+  x[0] ^= ROTL32(x[1],5);
+  x[2] ^= ROTL32(x[3],5);
+  x[4] ^= ROTL32(x[5],5);
+  x[6] ^= ROTL32(x[7],5);
+  x[8] ^= ROTL32(x[9],5);
+  x[10] ^= ROTL32(x[11],5);
+  x[1] ^= ROTL32(x[4],30);
+  x[3] ^= ROTL32(x[6],30);
+  x[5] ^= ROTL32(x[8],30);
+  x[7] ^= ROTL32(x[10],30);
+  x[9] ^= ROTL32(x[0],30);
+  x[11] ^= ROTL32(x[2],30);
+  x[0] ^= ROTL32(x[3],8);
+  x[2] ^= ROTL32(x[5],8);
+  x[4] ^= ROTL32(x[7],8);
+  x[6] ^= ROTL32(x[9],8);
+  x[8] ^= ROTL32(x[11],8);
+  x[10] ^= ROTL32(x[1],8);
+  x[1] ^= ROTL32(x[6],17);
+  x[3] ^= ROTL32(x[8],17);
+  x[5] ^= ROTL32(x[10],17);
+  x[7] ^= ROTL32(x[0],17);
+  x[9] ^= ROTL32(x[2],17);
+  x[11] ^= ROTL32(x[4],17);
+}
+static inline void arc_17(uint32_t *x){
+  x[0] ^= ROTL32(x[3],10);
+  x[2] ^= ROTL32(x[5],10);
+  x[4] ^= ROTL32(x[7],10);
+  x[6] ^= ROTL32(x[9],10);
+  x[8] ^= ROTL32(x[11],10);
+  x[10] ^= ROTL32(x[1],10);
+  x[1] ^= ROTL32(x[2],7);
+  x[3] ^= ROTL32(x[4],7);
+  x[5] ^= ROTL32(x[6],7);
+  x[7] ^= ROTL32(x[8],7);
+  x[9] ^= ROTL32(x[10],7);
+  x[11] ^= ROTL32(x[0],7);
+  x[0] ^= ROTL32(x[3],21);
+  x[2] ^= ROTL32(x[5],21);
+  x[4] ^= ROTL32(x[7],21);
+  x[6] ^= ROTL32(x[9],21);
+  x[8] ^= ROTL32(x[11],21);
+  x[10] ^= ROTL32(x[1],21);
+  x[1] ^= ROTL32(x[2],9);
+  x[3] ^= ROTL32(x[4],9);
+  x[5] ^= ROTL32(x[6],9);
+  x[7] ^= ROTL32(x[8],9);
+  x[9] ^= ROTL32(x[10],9);
+  x[11] ^= ROTL32(x[0],9);
+  x[0] ^= ROTL32(x[7],8);
+  x[2] ^= ROTL32(x[9],8);
+  x[4] ^= ROTL32(x[11],8);
+  x[6] ^= ROTL32(x[1],8);
+  x[8] ^= ROTL32(x[3],8);
+  x[10] ^= ROTL32(x[5],8);
+  x[1] ^= ROTL32(x[8],24);
+  x[3] ^= ROTL32(x[10],24);
+  x[5] ^= ROTL32(x[0],24);
+  x[7] ^= ROTL32(x[2],24);
+  x[9] ^= ROTL32(x[4],24);
+  x[11] ^= ROTL32(x[6],24);
+  x[0] ^= ROTL32(x[3],7);
+  x[2] ^= ROTL32(x[5],7);
+  x[4] ^= ROTL32(x[7],7);
+  x[6] ^= ROTL32(x[9],7);
+  x[8] ^= ROTL32(x[11],7);
+  x[10] ^= ROTL32(x[1],7);
+  x[1] ^= ROTL32(x[10],16);
+  x[3] ^= ROTL32(x[0],16);
+  x[5] ^= ROTL32(x[2],16);
+  x[7] ^= ROTL32(x[4],16);
+  x[9] ^= ROTL32(x[6],16);
+  x[11] ^= ROTL32(x[8],16);
+}
+static inline void arc_18(uint64_t *x){
+  x[0] ^= ROTL64(x[1],45);
+  x[2] ^= ROTL64(x[3],45);
+  x[4] ^= ROTL64(x[5],45);
+  x[6] ^= ROTL64(x[7],45);
+  x[1] ^= ROTL64(x[6],37);
+  x[3] ^= ROTL64(x[0],37);
+  x[5] ^= ROTL64(x[2],37);
+  x[7] ^= ROTL64(x[4],37);
+  x[0] ^= x[1];
+  x[2] ^= x[3];
+  x[4] ^= x[5];
+  x[6] ^= x[7];
+  x[1] ^= ROTL64(x[6],20);
+  x[3] ^= ROTL64(x[0],20);
+  x[5] ^= ROTL64(x[2],20);
+  x[7] ^= ROTL64(x[4],20);
+}
+static inline void arc_19(uint64_t *x){
+  x[0] ^= ROTL64(x[3],25);
+  x[2] ^= ROTL64(x[5],25);
+  x[4] ^= ROTL64(x[7],25);
+  x[6] ^= ROTL64(x[1],25);
+  x[1] ^= ROTL64(x[4],18);
+  x[3] ^= ROTL64(x[6],18);
+  x[5] ^= ROTL64(x[0],18);
+  x[7] ^= ROTL64(x[2],18);
+  x[0] ^= ROTL64(x[1],62);
+  x[2] ^= ROTL64(x[3],62);
+  x[4] ^= ROTL64(x[5],62);
+  x[6] ^= ROTL64(x[7],62);
+  x[1] ^= ROTL64(x[2],37);
+  x[3] ^= ROTL64(x[4],37);
+  x[5] ^= ROTL64(x[6],37);
+  x[7] ^= ROTL64(x[0],37);
+  x[0] ^= ROTL64(x[3],3);
+  x[2] ^= ROTL64(x[5],3);
+  x[4] ^= ROTL64(x[7],3);
+  x[6] ^= ROTL64(x[1],3);
+  x[1] ^= ROTL64(x[0],21);
+  x[3] ^= ROTL64(x[2],21);
+  x[5] ^= ROTL64(x[4],21);
+  x[7] ^= ROTL64(x[6],21);
+}
+static inline void arc_20(uint64_t *x){
+  x[0] ^= ROTL64(x[1],27);
+  x[2] ^= ROTL64(x[3],27);
+  x[4] ^= ROTL64(x[5],27);
+  x[6] ^= ROTL64(x[7],27);
+  x[1] ^= ROTL64(x[6],28);
+  x[3] ^= ROTL64(x[0],28);
+  x[5] ^= ROTL64(x[2],28);
+  x[7] ^= ROTL64(x[4],28);
+  x[0] ^= ROTL64(x[3],22);
+  x[2] ^= ROTL64(x[5],22);
+  x[4] ^= ROTL64(x[7],22);
+  x[6] ^= ROTL64(x[1],22);
+  x[1] ^= ROTL64(x[6],12);
+  x[3] ^= ROTL64(x[0],12);
+  x[5] ^= ROTL64(x[2],12);
+  x[7] ^= ROTL64(x[4],12);
+  x[0] ^= ROTL64(x[5],32);
+  x[2] ^= ROTL64(x[7],32);
+  x[4] ^= ROTL64(x[1],32);
+  x[6] ^= ROTL64(x[3],32);
+  x[1] ^= ROTL64(x[0],39);
+  x[3] ^= ROTL64(x[2],39);
+  x[5] ^= ROTL64(x[4],39);
+  x[7] ^= ROTL64(x[6],39);
+  x[0] ^= ROTL64(x[7],57);
+  x[2] ^= ROTL64(x[1],57);
+  x[4] ^= ROTL64(x[3],57);
+  x[6] ^= ROTL64(x[5],57);
+  x[1] ^= ROTL64(x[4],23);
+  x[3] ^= ROTL64(x[6],23);
+  x[5] ^= ROTL64(x[0],23);
+  x[7] ^= ROTL64(x[2],23);
 }
 int main(int argc,char**argv){ long REPS = argc>1? atol(argv[1]) : 2000;
 printf("name\tblock_bytes\tns_per_byte\tcycles_per_byte\tchecksum\n");
@@ -377,114 +543,149 @@ printf("name\tblock_bytes\tns_per_byte\tcycles_per_byte\tchecksum\n");
 }
 {
   static uint16_t S[NS][2]; for(int i=0;i<NS;i++) for(int j=0;j<2;j++) S[i][j]=(uint16_t)(0x9E3779B97F4A7C15ULL*(i*2+j+1));
-  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) mrk_0(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
+  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) arc_0(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
   unsigned long long h=0; for(int i=0;i<NS;i++) for(int j=0;j<2;j++) h^=(unsigned long long)S[i][j];
   double bytes=(double)REPS*NS*sizeof(uint16_t)*2;
-  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "MRK-F-32 (16x2)", (int)(sizeof(uint16_t)*2), best*1e9/bytes, bestc/bytes, h);
+  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "ARC-F-32 (16x2)", (int)(sizeof(uint16_t)*2), best*1e9/bytes, bestc/bytes, h);
 }
 {
   static uint16_t S[NS][2]; for(int i=0;i<NS;i++) for(int j=0;j<2;j++) S[i][j]=(uint16_t)(0x9E3779B97F4A7C15ULL*(i*2+j+1));
-  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) mrk_1(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
+  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) arc_1(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
   unsigned long long h=0; for(int i=0;i<NS;i++) for(int j=0;j<2;j++) h^=(unsigned long long)S[i][j];
   double bytes=(double)REPS*NS*sizeof(uint16_t)*2;
-  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "MRK-L-32 (16x2)", (int)(sizeof(uint16_t)*2), best*1e9/bytes, bestc/bytes, h);
+  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "ARC-L-32 (16x2)", (int)(sizeof(uint16_t)*2), best*1e9/bytes, bestc/bytes, h);
 }
 {
   static uint16_t S[NS][2]; for(int i=0;i<NS;i++) for(int j=0;j<2;j++) S[i][j]=(uint16_t)(0x9E3779B97F4A7C15ULL*(i*2+j+1));
-  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) mrk_2(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
+  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) arc_2(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
   unsigned long long h=0; for(int i=0;i<NS;i++) for(int j=0;j<2;j++) h^=(unsigned long long)S[i][j];
   double bytes=(double)REPS*NS*sizeof(uint16_t)*2;
-  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "MRK-S-32 (16x2)", (int)(sizeof(uint16_t)*2), best*1e9/bytes, bestc/bytes, h);
+  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "ARC-S-32 (16x2)", (int)(sizeof(uint16_t)*2), best*1e9/bytes, bestc/bytes, h);
 }
 {
   static uint32_t S[NS][2]; for(int i=0;i<NS;i++) for(int j=0;j<2;j++) S[i][j]=(uint32_t)(0x9E3779B97F4A7C15ULL*(i*2+j+1));
-  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) mrk_3(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
+  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) arc_3(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
   unsigned long long h=0; for(int i=0;i<NS;i++) for(int j=0;j<2;j++) h^=(unsigned long long)S[i][j];
   double bytes=(double)REPS*NS*sizeof(uint32_t)*2;
-  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "MRK-F-64 (32x2)", (int)(sizeof(uint32_t)*2), best*1e9/bytes, bestc/bytes, h);
+  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "ARC-F-64 (32x2)", (int)(sizeof(uint32_t)*2), best*1e9/bytes, bestc/bytes, h);
 }
 {
   static uint32_t S[NS][2]; for(int i=0;i<NS;i++) for(int j=0;j<2;j++) S[i][j]=(uint32_t)(0x9E3779B97F4A7C15ULL*(i*2+j+1));
-  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) mrk_4(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
+  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) arc_4(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
   unsigned long long h=0; for(int i=0;i<NS;i++) for(int j=0;j<2;j++) h^=(unsigned long long)S[i][j];
   double bytes=(double)REPS*NS*sizeof(uint32_t)*2;
-  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "MRK-L-64 (32x2)", (int)(sizeof(uint32_t)*2), best*1e9/bytes, bestc/bytes, h);
+  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "ARC-L-64 (32x2)", (int)(sizeof(uint32_t)*2), best*1e9/bytes, bestc/bytes, h);
 }
 {
   static uint32_t S[NS][2]; for(int i=0;i<NS;i++) for(int j=0;j<2;j++) S[i][j]=(uint32_t)(0x9E3779B97F4A7C15ULL*(i*2+j+1));
-  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) mrk_5(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
+  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) arc_5(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
   unsigned long long h=0; for(int i=0;i<NS;i++) for(int j=0;j<2;j++) h^=(unsigned long long)S[i][j];
   double bytes=(double)REPS*NS*sizeof(uint32_t)*2;
-  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "MRK-S-64 (32x2)", (int)(sizeof(uint32_t)*2), best*1e9/bytes, bestc/bytes, h);
+  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "ARC-S-64 (32x2)", (int)(sizeof(uint32_t)*2), best*1e9/bytes, bestc/bytes, h);
 }
 {
   static uint64_t S[NS][2]; for(int i=0;i<NS;i++) for(int j=0;j<2;j++) S[i][j]=(uint64_t)(0x9E3779B97F4A7C15ULL*(i*2+j+1));
-  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) mrk_6(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
+  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) arc_6(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
   unsigned long long h=0; for(int i=0;i<NS;i++) for(int j=0;j<2;j++) h^=(unsigned long long)S[i][j];
   double bytes=(double)REPS*NS*sizeof(uint64_t)*2;
-  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "MRK-F-128 (64x2)", (int)(sizeof(uint64_t)*2), best*1e9/bytes, bestc/bytes, h);
+  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "ARC-F-128 (64x2)", (int)(sizeof(uint64_t)*2), best*1e9/bytes, bestc/bytes, h);
 }
 {
   static uint64_t S[NS][2]; for(int i=0;i<NS;i++) for(int j=0;j<2;j++) S[i][j]=(uint64_t)(0x9E3779B97F4A7C15ULL*(i*2+j+1));
-  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) mrk_7(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
+  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) arc_7(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
   unsigned long long h=0; for(int i=0;i<NS;i++) for(int j=0;j<2;j++) h^=(unsigned long long)S[i][j];
   double bytes=(double)REPS*NS*sizeof(uint64_t)*2;
-  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "MRK-L-128 (64x2)", (int)(sizeof(uint64_t)*2), best*1e9/bytes, bestc/bytes, h);
+  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "ARC-L-128 (64x2)", (int)(sizeof(uint64_t)*2), best*1e9/bytes, bestc/bytes, h);
 }
 {
   static uint64_t S[NS][2]; for(int i=0;i<NS;i++) for(int j=0;j<2;j++) S[i][j]=(uint64_t)(0x9E3779B97F4A7C15ULL*(i*2+j+1));
-  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) mrk_8(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
+  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) arc_8(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
   unsigned long long h=0; for(int i=0;i<NS;i++) for(int j=0;j<2;j++) h^=(unsigned long long)S[i][j];
   double bytes=(double)REPS*NS*sizeof(uint64_t)*2;
-  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "MRK-S-128 (64x2)", (int)(sizeof(uint64_t)*2), best*1e9/bytes, bestc/bytes, h);
+  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "ARC-S-128 (64x2)", (int)(sizeof(uint64_t)*2), best*1e9/bytes, bestc/bytes, h);
 }
 {
   static uint64_t S[NS][4]; for(int i=0;i<NS;i++) for(int j=0;j<4;j++) S[i][j]=(uint64_t)(0x9E3779B97F4A7C15ULL*(i*4+j+1));
-  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) mrk_9(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
+  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) arc_9(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
   unsigned long long h=0; for(int i=0;i<NS;i++) for(int j=0;j<4;j++) h^=(unsigned long long)S[i][j];
   double bytes=(double)REPS*NS*sizeof(uint64_t)*4;
-  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "MRK-F-256 (64x4)", (int)(sizeof(uint64_t)*4), best*1e9/bytes, bestc/bytes, h);
+  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "ARC-F-256 (64x4)", (int)(sizeof(uint64_t)*4), best*1e9/bytes, bestc/bytes, h);
 }
 {
   static uint64_t S[NS][4]; for(int i=0;i<NS;i++) for(int j=0;j<4;j++) S[i][j]=(uint64_t)(0x9E3779B97F4A7C15ULL*(i*4+j+1));
-  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) mrk_10(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
+  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) arc_10(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
   unsigned long long h=0; for(int i=0;i<NS;i++) for(int j=0;j<4;j++) h^=(unsigned long long)S[i][j];
   double bytes=(double)REPS*NS*sizeof(uint64_t)*4;
-  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "MRK-L-256 (64x4)", (int)(sizeof(uint64_t)*4), best*1e9/bytes, bestc/bytes, h);
+  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "ARC-L-256 (64x4)", (int)(sizeof(uint64_t)*4), best*1e9/bytes, bestc/bytes, h);
 }
 {
   static uint64_t S[NS][4]; for(int i=0;i<NS;i++) for(int j=0;j<4;j++) S[i][j]=(uint64_t)(0x9E3779B97F4A7C15ULL*(i*4+j+1));
-  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) mrk_11(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
+  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) arc_11(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
   unsigned long long h=0; for(int i=0;i<NS;i++) for(int j=0;j<4;j++) h^=(unsigned long long)S[i][j];
   double bytes=(double)REPS*NS*sizeof(uint64_t)*4;
-  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "MRK-S-256 (64x4)", (int)(sizeof(uint64_t)*4), best*1e9/bytes, bestc/bytes, h);
+  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "ARC-S-256 (64x4)", (int)(sizeof(uint64_t)*4), best*1e9/bytes, bestc/bytes, h);
 }
 {
   static uint32_t S[NS][10]; for(int i=0;i<NS;i++) for(int j=0;j<10;j++) S[i][j]=(uint32_t)(0x9E3779B97F4A7C15ULL*(i*10+j+1));
-  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) mrk_12(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
+  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) arc_12(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
   unsigned long long h=0; for(int i=0;i<NS;i++) for(int j=0;j<10;j++) h^=(unsigned long long)S[i][j];
   double bytes=(double)REPS*NS*sizeof(uint32_t)*10;
-  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "MRK-F-320 (32x10)", (int)(sizeof(uint32_t)*10), best*1e9/bytes, bestc/bytes, h);
+  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "ARC-F-320 (32x10)", (int)(sizeof(uint32_t)*10), best*1e9/bytes, bestc/bytes, h);
 }
 {
   static uint32_t S[NS][10]; for(int i=0;i<NS;i++) for(int j=0;j<10;j++) S[i][j]=(uint32_t)(0x9E3779B97F4A7C15ULL*(i*10+j+1));
-  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) mrk_13(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
+  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) arc_13(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
   unsigned long long h=0; for(int i=0;i<NS;i++) for(int j=0;j<10;j++) h^=(unsigned long long)S[i][j];
   double bytes=(double)REPS*NS*sizeof(uint32_t)*10;
-  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "MRK-L-320 (32x10)", (int)(sizeof(uint32_t)*10), best*1e9/bytes, bestc/bytes, h);
+  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "ARC-L-320 (32x10)", (int)(sizeof(uint32_t)*10), best*1e9/bytes, bestc/bytes, h);
 }
 {
   static uint32_t S[NS][10]; for(int i=0;i<NS;i++) for(int j=0;j<10;j++) S[i][j]=(uint32_t)(0x9E3779B97F4A7C15ULL*(i*10+j+1));
-  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) mrk_14(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
+  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) arc_14(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
   unsigned long long h=0; for(int i=0;i<NS;i++) for(int j=0;j<10;j++) h^=(unsigned long long)S[i][j];
   double bytes=(double)REPS*NS*sizeof(uint32_t)*10;
-  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "MRK-S-320 (32x10)", (int)(sizeof(uint32_t)*10), best*1e9/bytes, bestc/bytes, h);
+  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "ARC-S-320 (32x10)", (int)(sizeof(uint32_t)*10), best*1e9/bytes, bestc/bytes, h);
 }
 {
   static uint32_t S[NS][12]; for(int i=0;i<NS;i++) for(int j=0;j<12;j++) S[i][j]=(uint32_t)(0x9E3779B97F4A7C15ULL*(i*12+j+1));
-  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) mrk_15(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
+  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) arc_15(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
   unsigned long long h=0; for(int i=0;i<NS;i++) for(int j=0;j<12;j++) h^=(unsigned long long)S[i][j];
   double bytes=(double)REPS*NS*sizeof(uint32_t)*12;
-  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "MRK-F-384 (32x12)", (int)(sizeof(uint32_t)*12), best*1e9/bytes, bestc/bytes, h);
+  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "ARC-F-384 (32x12)", (int)(sizeof(uint32_t)*12), best*1e9/bytes, bestc/bytes, h);
+}
+{
+  static uint32_t S[NS][12]; for(int i=0;i<NS;i++) for(int j=0;j<12;j++) S[i][j]=(uint32_t)(0x9E3779B97F4A7C15ULL*(i*12+j+1));
+  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) arc_16(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
+  unsigned long long h=0; for(int i=0;i<NS;i++) for(int j=0;j<12;j++) h^=(unsigned long long)S[i][j];
+  double bytes=(double)REPS*NS*sizeof(uint32_t)*12;
+  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "ARC-L-384 (32x12)", (int)(sizeof(uint32_t)*12), best*1e9/bytes, bestc/bytes, h);
+}
+{
+  static uint32_t S[NS][12]; for(int i=0;i<NS;i++) for(int j=0;j<12;j++) S[i][j]=(uint32_t)(0x9E3779B97F4A7C15ULL*(i*12+j+1));
+  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) arc_17(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
+  unsigned long long h=0; for(int i=0;i<NS;i++) for(int j=0;j<12;j++) h^=(unsigned long long)S[i][j];
+  double bytes=(double)REPS*NS*sizeof(uint32_t)*12;
+  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "ARC-S-384 (32x12)", (int)(sizeof(uint32_t)*12), best*1e9/bytes, bestc/bytes, h);
+}
+{
+  static uint64_t S[NS][8]; for(int i=0;i<NS;i++) for(int j=0;j<8;j++) S[i][j]=(uint64_t)(0x9E3779B97F4A7C15ULL*(i*8+j+1));
+  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) arc_18(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
+  unsigned long long h=0; for(int i=0;i<NS;i++) for(int j=0;j<8;j++) h^=(unsigned long long)S[i][j];
+  double bytes=(double)REPS*NS*sizeof(uint64_t)*8;
+  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "ARC-F-512 (64x8)", (int)(sizeof(uint64_t)*8), best*1e9/bytes, bestc/bytes, h);
+}
+{
+  static uint64_t S[NS][8]; for(int i=0;i<NS;i++) for(int j=0;j<8;j++) S[i][j]=(uint64_t)(0x9E3779B97F4A7C15ULL*(i*8+j+1));
+  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) arc_19(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
+  unsigned long long h=0; for(int i=0;i<NS;i++) for(int j=0;j<8;j++) h^=(unsigned long long)S[i][j];
+  double bytes=(double)REPS*NS*sizeof(uint64_t)*8;
+  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "ARC-L-512 (64x8)", (int)(sizeof(uint64_t)*8), best*1e9/bytes, bestc/bytes, h);
+}
+{
+  static uint64_t S[NS][8]; for(int i=0;i<NS;i++) for(int j=0;j<8;j++) S[i][j]=(uint64_t)(0x9E3779B97F4A7C15ULL*(i*8+j+1));
+  double best=1e9, bestc=1e18; for(int t=0;t<7;t++){ unsigned long long c0=__rdtsc(); double t0=now(); for(long r=0;r<REPS;r++) for(int i=0;i<NS;i++) arc_20(S[i]); double dt=now()-t0; double dc=(double)(__rdtsc()-c0); if(dt<best) best=dt; if(dc<bestc) bestc=dc;}
+  unsigned long long h=0; for(int i=0;i<NS;i++) for(int j=0;j<8;j++) h^=(unsigned long long)S[i][j];
+  double bytes=(double)REPS*NS*sizeof(uint64_t)*8;
+  printf("%s\t%d\t%.4f\t%.4f\t%llx\n", "ARC-S-512 (64x8)", (int)(sizeof(uint64_t)*8), best*1e9/bytes, bestc/bytes, h);
 }
 return 0;}

@@ -3,14 +3,14 @@ from tkinter import ttk,messagebox
 import queue,subprocess,threading,os,sys,re,time
 from pathlib import Path
 from lab import RUNS,ROOT,configure
-app=tk.Tk();app.title('ARK Laboratory  |  Reproduction suite');app.geometry('840x600');app.minsize(720,530)
+app=tk.Tk();app.title('ARC Laboratory  |  Reproduction suite');app.geometry('840x600');app.minsize(720,530)
 bg='#f1f5f8';ink='#112f47';teal='#08776d'
 app.configure(bg=bg)
 events=queue.Queue();proc=None;folder=None
 def label(parent,text,size,fg=ink,background=bg):
     return tk.Label(parent,text=text,bg=background,fg=fg,font=('Segoe UI',size,'bold'),anchor='w')
 top=tk.Frame(app,bg=ink,padx=26,pady=15);top.pack(fill='x')
-label(top,'ARK   /   Research Laboratory',19,'white',ink).pack(fill='x')
+label(top,'ARC   /   Research Laboratory',19,'white',ink).pack(fill='x')
 label(top,'CPU   •   21 matrices   /   558 variants   /   24 layouts',10,'#9ae1d7',ink).pack(fill='x')
 body=tk.Frame(app,bg=bg);body.pack(fill='both',expand=True,padx=24,pady=14)
 buttons=tk.Frame(body,bg=bg);buttons.pack(fill='x')
@@ -27,7 +27,7 @@ def start(quick):
     try:
         configure()
         proc=subprocess.Popen([sys.executable,'-u','lab.py']+(['--quick'] if quick else []),cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf8',errors='replace',creationflags=subprocess.CREATE_NO_WINDOW)
-    except Exception as e:messagebox.showerror('ARK',str(e));return
+    except Exception as e:messagebox.showerror('ARC',str(e));return
     started=time.monotonic();folder=None
     for b in [full,test]:b.config(state='disabled')
     log.delete('1.0','end');bar['value']=0
@@ -62,7 +62,7 @@ def pump():
     app.after(180,pump)
 def close():
     if proc:
-        if not messagebox.askyesno('ARK','Stop the experiment? Incomplete results will not be archived.'):return
+        if not messagebox.askyesno('ARC','Stop the experiment? Incomplete results will not be archived.'):return
         subprocess.run(['taskkill','/PID',str(proc.pid),'/T','/F'],creationflags=subprocess.CREATE_NO_WINDOW)
     app.destroy()
 app.protocol('WM_DELETE_WINDOW',close);pump();app.mainloop()

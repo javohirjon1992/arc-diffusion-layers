@@ -4,10 +4,10 @@ Usage: python reproduce/archive_audit.py (reads the original C files in inputs).
 from verify import *
 import re,sys,zipfile
 out={}
-for file,inner in zip(['MRK_benchmark','MRK_dastur'],['MRK_benchmark/bench.c','MRK_dastur/tezlik_paketi/bench.c']):
+for file,inner in zip(['ARC_benchmark','ARC_dastur'],['ARC_benchmark/bench.c','ARC_dastur/tezlik_paketi/bench.c']):
     raw=(root/'inputs'/(file+'.c')).read_bytes();s=raw.decode();rows=[]
     for idx,p in enumerate(json.loads((root/'data/parameters.json').read_text())):
-        match=re.search(r'void mrk_'+str(idx)+r'\([^)]*\)\s*\{([^}]+)\}',s)
+        match=re.search(r'void arc_'+str(idx)+r'\([^)]*\)\s*\{([^}]+)\}',s)
         if match is None:
             rows.append([p['n']*p['m'],p['profile'],None]);continue
         body=match.group(1)

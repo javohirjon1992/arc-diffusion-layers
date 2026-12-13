@@ -22,12 +22,12 @@ def compiler():
         if ' ' in str(parent) or not str(parent).isascii() or len(str(parent)) > 65:
             continue
         try:
-            work = tempfile.TemporaryDirectory(prefix='MRK_', dir=parent)
+            work = tempfile.TemporaryDirectory(prefix='ARC_', dir=parent)
         except OSError:
             continue
         break
     else:
-        raise RuntimeError('Extract the project to a short writable path such as C:/ARK and run START.cmd')
+        raise RuntimeError('Extract the project to a short writable path such as C:/ARC and run START.cmd')
     with work as name:
         folder = Path(name)
         short = folder/'mingw64'
@@ -49,6 +49,6 @@ def preflight():
     with tempfile.TemporaryDirectory(dir='.',prefix='probe_') as tmp, compiler() as (gcc,env):
         for flags in (['-O2','-fno-tree-vectorize'],['-O3','-march=native']):
             exe=Path(tmp)/'probe.exe'
-            subprocess.run([gcc,*flags,'inputs/MRK_dastur.c','-o',str(exe)],env=env,check=True)
+            subprocess.run([gcc,*flags,'inputs/ARC_dastur.c','-o',str(exe)],env=env,check=True)
             if not exe.stat().st_size:raise RuntimeError('Empty executable')
     print('GCC preflight OK: scalar + vector',flush=True)

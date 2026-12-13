@@ -8,7 +8,7 @@ def extra(p):
     else:order=None
     A=[transform(1<<i,p) for i in range(N)]
     from core.exact_order import certify
-    if order is None:raise ArithmeticError("Unresolved ARK period")
+    if order is None:raise ArithmeticError("Unresolved ARC period")
     certify(A,order)
     x=[1<<i for i in range(N)]
     for steps in range(1,N+1):

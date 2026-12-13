@@ -1,4 +1,4 @@
-"""Reference operators and reversible ARK word updates."""
+"""Reference operators and reversible ARC word updates."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -133,8 +133,8 @@ def ascon_linear(v):
 
 
 @dataclass
-class MRKParams:
-    """ARK schedule in the recorded parameter format."""
+class ARCParams:
+    """ARC schedule in the recorded parameter format."""
     n: int
     m: int
     R: list
@@ -162,10 +162,10 @@ class MRKParams:
         return self.S / 2
 
     def short(self):
-        return f"MRK-{self.profile}-{self.N}"
+        return f"ARC-{self.profile}-{self.N}"
 
     def label(self):
-        return (f"MRK-{self.profile}-{self.N} (n={self.n}, m={self.m}, S={self.S}; "
+        return (f"ARC-{self.profile}-{self.N} (n={self.n}, m={self.m}, S={self.S}; "
                 f"R={self.R}; D={self.D})")
 
     def word_ops(self):
@@ -177,7 +177,7 @@ class MRKParams:
         return dict(n=self.n, m=self.m, R=self.R, D=self.D, profile=self.profile)
 
 
-def mrk_words(x, p: MRKParams):
+def arc_words(x, p: ARCParams):
     """Apply the forward schedule to the input words."""
     n, m = p.n, p.m
     x = list(x)
@@ -189,7 +189,7 @@ def mrk_words(x, p: MRKParams):
     return x
 
 
-def mrk_inverse_words(y, p: MRKParams):
+def arc_inverse_words(y, p: ARCParams):
     """Undo the schedule in reverse order."""
     n, m = p.n, p.m
     x = list(y)
@@ -201,11 +201,11 @@ def mrk_inverse_words(y, p: MRKParams):
     return x
 
 
-def mrk_forward(p: MRKParams):
+def arc_forward(p: ARCParams):
     n, m = p.n, p.m
 
     def f(v):
-        return words_to_int(mrk_words(int_to_words(v, n, m), p), n)
+        return words_to_int(arc_words(int_to_words(v, n, m), p), n)
     return f
 
 
