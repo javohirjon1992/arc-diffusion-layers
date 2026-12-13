@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+runs/
+_build/
+tools/
+*.dll
+*.exe
+.vscode/
+.idea/
+.runtime/
+setup.log
